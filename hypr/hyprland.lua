@@ -224,6 +224,8 @@ hl.config({
         background_color        = 0xff000000, -- Shown until the caelestia shell draws the wallpaper
         -- vrr = 1, -- causes flickers
         vrr = 0,
+        key_press_enables_dpms  = true,       -- wake screens on any key, even if hypridle's on-resume misses
+        mouse_move_enables_dpms = true,
     },
 })
 
