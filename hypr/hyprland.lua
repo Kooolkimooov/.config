@@ -45,6 +45,7 @@ local fileManager = "dolphin"
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function()
     hl.exec_cmd("caelestia shell -d")
+    hl.exec_cmd("hyprpm reload") -- Load plugins enabled on this machine.
     hl.exec_cmd("hypridle")
     hl.exec_cmd("fcitx5")
     hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
@@ -288,6 +289,7 @@ local mainModCtrl  = "SUPER + CTRL"
 -- Screenshots via the shell's area picker (freezes the screen while selecting)
 hl.bind("CTRL + SHIFT + Print", hl.dsp.global("caelestia:screenshotFreeze"))
 hl.bind("Print",              hl.dsp.global("caelestia:screenshotFreezeClip"))
+hl.bind(mainModShift .. " + P", hl.dsp.global("caelestia:screenshotFreeze"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
@@ -304,6 +306,16 @@ hl.bind(mainModShift .. " + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout all
     locked = true,
 })
 hl.bind(mainModCtrl .. " + T", hl.dsp.window.pin())
+
+-- Requires ScrollOverview built for this Hyprland version and enabled by hyprpm.
+hl.bind(mainMod .. " + G", function()
+    local overview = hl.plugin.scrolloverview
+    if overview and overview.overview then
+        overview.overview("toggle")
+    else
+        hl.dispatch(hl.dsp.exec_cmd("notify-send 'ScrollOverview' 'Enable scrolloverview with hyprpm.'"))
+    end
+end)
 
 -- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- dwindle
 hl.bind(mainMod .. " + V", hl.dsp.layout("preselect t")) -- dwindle
@@ -332,29 +344,13 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
--- Workspaces (AZERTY top-row symbols)
-hl.bind(mainMod .. " + ampersand",   hl.dsp.focus({ workspace = "1" }))
-hl.bind(mainMod .. " + eacute",      hl.dsp.focus({ workspace = "2" }))
-hl.bind(mainMod .. " + quotedbl",    hl.dsp.focus({ workspace = "3" }))
-hl.bind(mainMod .. " + apostrophe",  hl.dsp.focus({ workspace = "4" }))
-hl.bind(mainMod .. " + parenleft",   hl.dsp.focus({ workspace = "5" }))
-hl.bind(mainMod .. " + minus",       hl.dsp.focus({ workspace = "6" }))
-hl.bind(mainMod .. " + egrave",      hl.dsp.focus({ workspace = "7" }))
-hl.bind(mainMod .. " + underscore",  hl.dsp.focus({ workspace = "8" }))
-hl.bind(mainMod .. " + ccedilla",    hl.dsp.focus({ workspace = "9" }))
-hl.bind(mainMod .. " + agrave",      hl.dsp.focus({ workspace = "10" }))
-
--- Send to Workspaces
-hl.bind(mainModShift .. " + ampersand",   hl.dsp.window.move({ workspace = "1" }))
-hl.bind(mainModShift .. " + eacute",      hl.dsp.window.move({ workspace = "2" }))
-hl.bind(mainModShift .. " + quotedbl",    hl.dsp.window.move({ workspace = "3" }))
-hl.bind(mainModShift .. " + apostrophe",  hl.dsp.window.move({ workspace = "4" }))
-hl.bind(mainModShift .. " + parenleft",   hl.dsp.window.move({ workspace = "5" }))
-hl.bind(mainModShift .. " + minus",       hl.dsp.window.move({ workspace = "6" }))
-hl.bind(mainModShift .. " + egrave",      hl.dsp.window.move({ workspace = "7" }))
-hl.bind(mainModShift .. " + underscore",  hl.dsp.window.move({ workspace = "8" }))
-hl.bind(mainModShift .. " + ccedilla",    hl.dsp.window.move({ workspace = "9" }))
-hl.bind(mainModShift .. " + agrave",      hl.dsp.window.move({ workspace = "10" }))
+-- Use the physical number row for both AZERTY and Ergo-L.
+for workspace = 1, 10 do
+    local key = " + code:" .. (workspace + 9)
+    local target = tostring(workspace)
+    hl.bind(mainMod .. key, hl.dsp.focus({ workspace = target }))
+    hl.bind(mainModShift .. key, hl.dsp.window.move({ workspace = target }))
+end
 
 -- Per-workspace scratchpad: Mod+S toggles "special:s<N>" for the workspace you
 -- are on, Mod+Shift+S throws the focused window into it. Needs a script because
