@@ -104,11 +104,15 @@ in
     hyprpaper
     xdg-desktop-portal-hyprland
     kitty
+    kdePackages.dolphin
     mpv
     playerctl
     grim
     slurp
     wl-clipboard
+    cliphist
+    brightnessctl
+    ddcutil
     jq          # used by hyprshot
     libnotify   # notify-send
     scrolloverview

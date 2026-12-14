@@ -44,12 +44,17 @@
                 "enabled": false
             }
         },
-        "enabled": false,
+        "enabled": true,
+        "slideshow": {
+            "enabled": true,
+            "interval": 30,
+            "random": true
+        },
         "visualiser": {
             "autoHide": true,
-            "enabled": true
+            "enabled": false
         },
-        "wallpaperEnabled": false
+        "wallpaperEnabled": true
     },
     "bar": {
         "activeWindow": {
@@ -72,7 +77,7 @@
             "tray": true
         },
         "scrollActions": {
-            "brightness": true,
+            "brightness": false,
             "volume": false,
             "workspaces": false
         },
@@ -90,7 +95,7 @@
                 "id": "microphone"
             },
             {
-                "enabled": false,
+                "enabled": true,
                 "id": "kbLayout"
             },
             {
@@ -227,6 +232,9 @@
     },
     "general": {
         "apps": {
+            "explorer": [
+                "dolphin"
+            ],
             "terminal": [
                 "kitty"
             ]
@@ -244,6 +252,9 @@
     "notifs": {
         "defaultExpireTimeout": 3000,
         "openExpanded": true
+    },
+    "paths": {
+        "wallpaperDir": "~/.config/wallpapers/rockets"
     },
     "services": {
         "clockFormat": "TwentyFourHour",
