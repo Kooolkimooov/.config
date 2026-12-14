@@ -23,9 +23,10 @@ alias rhps1t="ssh rhps1user@rhps1t.s.aist.go.jp"
 alias rhps1c="ssh rhps1user@rhps1c.s.aist.go.jp"
 alias rhps1v="ssh rhps1user@rhps1v.s.aist.go.jp"
 
-# alias hrp5pt="ssh hrp5puser@hrp5pt.s.aist.go.jp"
-# alias rhps1c="ssh rhps1user@rhps1c.s.aist.go.jp"
-# alias rhps1v="ssh rhps1user@rhps1v.s.aist.go.jp"
+alias hrp5pt="ssh hrp5puser@hrp5p01t.s.aist.go.jp"
+alias hrp5pc="ssh hrp5puser@hrp5p01c.s.aist.go.jp"
+alias hrp5pd="ssh demo@hrp5p01c.s.aist.go.jp"
+alias hrp5pv="ssh hrp5puser@hrp5p01v.s.aist.go.jp"
 
 agents() {
   local name="${PWD:t}"
@@ -65,16 +66,20 @@ plugins=(
   gitignore
   gh
   z
-  pip
   pre-commit
+  uv
   ssh
   ubuntu
   timer
   dirhistory
   command-not-found
   colorize
+  fzf
   aliases
+  web-search
   zsh-autosuggestions
+  zsh-interactive-cd
+  zsh-syntax-highlighting
 )
 
 TIMER_FORMAT="%d"
