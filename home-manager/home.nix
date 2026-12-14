@@ -3,6 +3,14 @@
 let
   system = pkgs.stdenv.hostPlatform.system;
 
+  # Preserve the layout-label file set by Hyprland, with the packaged XKB rules as fallback.
+  caelestiaShell = inputs.caelestia-shell.packages.${system}.default.overrideAttrs (old: {
+    postInstall = builtins.replaceStrings
+      [ "--set CAELESTIA_XKB_RULES_PATH " ]
+      [ "--set-default CAELESTIA_XKB_RULES_PATH " ]
+      old.postInstall;
+  });
+
   # Scroll-overview plugin, built against the same Hyprland as below (nixpkgs, 0.55.4)
   scrolloverview = pkgs.hyprlandPlugins.mkHyprlandPlugin {
     pluginName = "hyprland-scroll-overview";
@@ -120,7 +128,7 @@ in
     papirus-icon-theme
 
     # --- Caelestia (replaces the old `nix profile` entries) ---
-    inputs.caelestia-shell.packages.${system}.default
+    caelestiaShell
     inputs.caelestia-cli.packages.${system}.default
   ];
 }
