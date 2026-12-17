@@ -10,9 +10,34 @@ while [ -d "$DEST.bak.$BACKUP_NUM" ]; do
 done
 BACKUP_DIR="$DEST.bak.$BACKUP_NUM"
 
-echo "Backing up $DEST to $BACKUP_DIR"
-cp -r "$DEST" "$BACKUP_DIR"
-echo "✓ Backup complete"
+# Back up only the files in $DEST that the copy below will overwrite
+echo "Backing up files about to be overwritten to $BACKUP_DIR"
+BACKED_UP=0
+for item in "$SOURCE"/*; do
+  [ -d "$item" ] || continue
+  while IFS= read -r -d '' file; do
+    rel="${file#"$SOURCE"/}"
+    if [ -e "$DEST/$rel" ] || [ -L "$DEST/$rel" ]; then
+      mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+      cp -a "$DEST/$rel" "$BACKUP_DIR/$rel"
+      ((BACKED_UP++))
+    fi
+  done < <(find "$item" \( -type f -o -type l \) -print0)
+done
+for zsh_file in "$SOURCE"/*.zsh; do
+  [ -e "$zsh_file" ] || continue
+  target="$ZSH_CUSTOM_DIR/$(basename "$zsh_file")"
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    mkdir -p "$BACKUP_DIR/zsh-custom"
+    cp -a "$target" "$BACKUP_DIR/zsh-custom/"
+    ((BACKED_UP++))
+  fi
+done
+if [ "$BACKED_UP" -gt 0 ]; then
+  echo "✓ Backed up $BACKED_UP file(s)"
+else
+  echo "✓ Nothing to back up"
+fi
 echo ""
 
 echo "Copying from repo to $DEST and $ZSH_CUSTOM_DIR"
@@ -29,10 +54,6 @@ done
 for zsh_file in "$SOURCE"/*.zsh; do
   [ -e "$zsh_file" ] || continue
   basename_zsh=$(basename "$zsh_file")
-  if [ -f "$ZSH_CUSTOM_DIR/$basename_zsh" ]; then
-    echo "  Backing up existing $basename_zsh"
-    cp "$ZSH_CUSTOM_DIR/$basename_zsh" "$ZSH_CUSTOM_DIR/$basename_zsh.bak"
-  fi
   echo -e "  \033[32m→ $basename_zsh\033[0m"
   cp "$zsh_file" "$ZSH_CUSTOM_DIR/$basename_zsh"
 done
