@@ -3,6 +3,14 @@ if [[ "$__OMZ_RECURSION_GUARD" == "1" ]]; then
   return
 fi
 
+# Apply caelestia's current colours right away in local terminals
+# (otherwise they only arrive at the next wallpaper change).
+if [[ -t 1 && -z $SSH_CONNECTION && -z $TMUX && -r ~/.local/state/caelestia/sequences.txt ]]; then
+  command cat ~/.local/state/caelestia/sequences.txt
+fi
+
+export CAELESTIA_RECORDINGS_DIR="$HOME/Videos/"
+
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 
 sccsh(){

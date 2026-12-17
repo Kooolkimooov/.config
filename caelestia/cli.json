@@ -1,0 +1,6 @@
+{
+  "theme": {
+    "enableTerm": false,
+    "postHook": "$HOME/.config/caelestia/term-theme.py"
+  }
+}
