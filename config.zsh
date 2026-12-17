@@ -44,17 +44,21 @@ plugins=(
   gitignore
   gh
   z
-  pip
   pre-commit
+  uv
   ssh
-  ubuntu
+  archlinux
   timer
   thefuck
   dirhistory
   command-not-found
   colorize
+  fzf
   aliases
+  web-search
   zsh-autosuggestions
+  zsh-interactive-cd
+  zsh-syntax-highlighting
 )
 
 TIMER_FORMAT="%d"
