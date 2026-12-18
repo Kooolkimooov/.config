@@ -8,6 +8,14 @@ if [[ -r ~/.nix-profile/etc/profile.d/hm-session-vars.sh ]]; then
   . ~/.nix-profile/etc/profile.d/hm-session-vars.sh
 fi
 
+# Apply caelestia's current colours right away in new terminals
+# (otherwise they only arrive at the next wallpaper change).
+if [[ -t 1 && -r ~/.local/state/caelestia/sequences.txt ]]; then
+  command cat ~/.local/state/caelestia/sequences.txt
+fi
+
+export CAELESTIA_RECORDINGS_DIR="$HOME/Videos/"
+
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 
 sccsh(){
